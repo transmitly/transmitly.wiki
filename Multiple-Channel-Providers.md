@@ -42,7 +42,6 @@ builder.Services.AddTransmitly(tly =>
 });
 ```
 
-## Multiple SMTP Servers
 One common example is having two SMTP servers. For example, a primary and secondary smtp server.
 
 Additionally, you may have a need to send certain pipeline communications using a general vs secure channel provider. In this example we are specifying a general SMTP server (smtp.domain.com) and a secure SMTP server (secure.smtp.domain.com). We are also restricting our pipelines to only use a specific SMTP server or channel provider.
