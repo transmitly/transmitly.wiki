@@ -11,7 +11,7 @@ sequenceDiagram
         Any Match Strategy->>Channel: Get Channel from group
         loop for each channel provider client in Channel provider clients
             Any Match Strategy->>Channel Provider: Dispatch Communication
-            Channel Provider-->>Any Match Strategy: store result
+            Channel Provider-->>Any Match Strategy: store result(s)
             alt result is null or empty
                 Any Match Strategy->>Any Match Strategy: Continue to next channel provider
             else result is not null or empty
