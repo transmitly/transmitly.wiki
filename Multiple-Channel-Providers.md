@@ -1,10 +1,8 @@
-# Description
+## Restricting by Channel
 In this example, we've restrict our "Welcome" email to use our legacy SMTP server only. We accomplish this by giving the AddMailKitSupport configuration a unique id, "smtpServer". Additionally, in the "Welcome" pipeline email, we specify the "allowed channels". In this case, we only want to the "smtpServer". 
 
 The "OtherPipeline", we are not specifying a list of allowed channel providers. In this case, Transmitly will use the channel providers that support the channel in the order it was registered. In this case, the "smtpServer" will be used. In the event of an error, the communication would then attempt to send out through Infobip.
 
-
-## Restricting by Channel
 In the case of specifying the allowed channel providers we would not fallback to a different provider.
 
 
