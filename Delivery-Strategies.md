@@ -10,6 +10,33 @@ First Match ([code](https://github.com/transmitly/transmitly/blob/f6474909362d18
 
 Note: Strategies do not have access to the full pipeline. The client will filter and enforce preferences and configuration restrictions prior to calling a delivery strategy. This information is reflected in a [channel/channel provider grouping](https://github.com/transmitly/transmitly/blob/f6474909362d18e29cfd3f1d4cbda4436ae1533a/src/Transmitly/ChannelProvider/ChannelChannelProviderGroup.cs) object. 
 
+
+## Example
+An example of changing the delivery strategy of a pipeline to use the "First Match" Strategy
+```csharp
+builder.Services.AddTransmitly(tly=> 
+	tly
+	.AddPipeline(PipelineName.FirstPipeline, pipeline =>
+	{
+		 pipeline.AddEmail(tlyConfig.DefaultEmailFromAddress.AsIdentityAddress("The Transmit.ly group"), email =>
+		 {
+			 email.Subject.AddStringTemplate("Hey {{firstName}}, Check out Transmit.ly! " + Emoji.Robot);
+			 email.HtmlBody.AddStringTemplate("Hey <strong>{{firstName}}</strong>, check out <a href=\"https://transmit.ly\" title=\"Transmit.ly\">this cool new library</a> for managing transactional communications in your app.");
+			 email.TextBody.AddStringTemplate("Hey, check out this cool new library. https://transmitly.ly");
+		 });
+
+		 pipeline.AddSms(tlyConfig.DefaultSmsFromAddress.AsIdentityAddress(), sms =>
+		 {
+			 sms.Message.AddStringTemplate($"Check out Transmit.ly! {Emoji.Robot}");
+		 });
+		 
+		 pipeline.UseFirstMatchPipelineDeliveryStrategy();
+	})
+});
+```
+
+_*NOTE: Example is using the [Microsoft Dependency Injection Library](https://github.com/transmitly/transmitly-microsoft-extensions-dependencyinjection)_
+
 ## Custom Delivery Strategy
 As with many things Transmitly, you can extend or add functionality by creating your own DeliveryStrategy.
  * Inherit BasePipelineDeliveryStrategyProvider
