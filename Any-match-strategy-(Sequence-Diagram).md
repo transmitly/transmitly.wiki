@@ -4,7 +4,7 @@ sequenceDiagram
     participant Any Match Strategy
     participant Channel
     participant Channel Provider
-    participant Result
+
 
     Client->>Any Match Strategy: Dispatch Communication
     loop for each pair in Channel, Channel Provider Groups
