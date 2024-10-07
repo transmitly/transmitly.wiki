@@ -16,7 +16,7 @@ As with many things Transmitly, you can extend or add functionality by creating 
  * Override the DispatchAsync method
  * Add it to your pipeline, UsePipelineDeliveryStrategy
  * If creating a library strategy provider - 
-  * Create an extension around your provider. See [PipelineDeliveryStrategyConfigurationExtensions.cs](https://github.com/transmitly/transmitly/blob/main/src/Transmitly/Configuration/Pipeline/Delivery/PipelineDeliveryStrategyConfigurationExtensions.cs) for an example: 
+   * Create an extension around your provider. See [PipelineDeliveryStrategyConfigurationExtensions.cs](https://github.com/transmitly/transmitly/blob/main/src/Transmitly/Configuration/Pipeline/Delivery/PipelineDeliveryStrategyConfigurationExtensions.cs) for an example: 
 
 
 
