@@ -4,6 +4,7 @@ Welcome to the Transmitly wiki!
 1. [Basics - Learn the terminology and ideas behind what makes Transmitly great.](Basics)
 1. [Delivery Strategies](Delivery-Strategies)
 1. [Multiple Channel Providers](Multiple-Channel-Providers)
+1. [Templating](Templating)
 
 ## How To Articles
 * [Streamlining Transactional Emails: From SMTP to Transmitly](https://medium.com/@jeremy_64005/streamlining-transactional-emails-from-smtp-to-transmitly-89f98e330acf)
