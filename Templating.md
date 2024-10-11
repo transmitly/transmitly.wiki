@@ -7,6 +7,8 @@ Today Transmitly supports two very popular template engines that work by using m
 
 As an example, we'll add templating to the email we setup in the [quick start](https://github.com/transmitly/transmitly#quick-start)
 
+## Example
+
 ```csharp
 using Transmitly;
 
