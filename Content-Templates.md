@@ -5,8 +5,9 @@ Using the `Add*Template` convention has a few advantages:
  * Enables you to add culture aware templates by providing the optional culture for the template. Default is invariant culture.
  * Extensibility - Add your own extension methods to make it work for your application.
 
-* AddStringTemplate - The simplistic configuration. You provide the string, Transmitly will use it.
-* AddEmbeddedResourceTemplate - Provide the assembly resource location to load content from any assembly.
-* AddTemplateResolver - We'll call you. Transmitly will evaluate your configured method and use the content you provided. Great for complex loading scenarios.
+## Extensions
+* `AddStringTemplate` - The simplistic configuration. You provide the string, Transmitly will use it.
+* `AddEmbeddedResourceTemplate` - Provide the assembly resource location to load content from any assembly.
+* `AddTemplateResolver` - We'll call you. Transmitly will evaluate your configured method and use the content you provided. Great for complex loading scenarios.
 
 Need something specific? Head over to the [TemplateConfiguratoinExtension.cs](https://github.com/transmitly/transmitly/blob/9caf03d20cc4a2a59755837aa37fe75b31293740/src/Transmitly/Extensions/TemplateConfigurationExtensions.cs) file to learn how to implement your own content template registration.
