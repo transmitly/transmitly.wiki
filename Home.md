@@ -9,7 +9,7 @@ Welcome to the Transmitly wiki!
 1. [Delivery Reports](Delivery-Reports)
 1. [Developing a Channel Provider](Developing-a-channel-provider)
 
-## How To Articles
+## Articles
 * [Streamlining Transactional Emails: From SMTP to Transmitly](https://medium.com/@jeremy_64005/streamlining-transactional-emails-from-smtp-to-transmitly-89f98e330acf)
 * [Sending Transactional Emails with Transmitly](https://medium.com/@jeremy_64005/sending-transactional-emails-with-transmitly-c-4df8d8c96120)
 * [Sending SMS with Transmitly](https://medium.com/@jeremy_64005/sending-sms-with-transmitly-c-01566d09e074)
