@@ -1,5 +1,5 @@
 ## Restricting by Channel
-In this example, we've restrict our "Welcome" email to use our legacy SMTP server only. We accomplish this by giving the AddMailKitSupport configuration a unique id, "smtpServer". Additionally, in the "Welcome" pipeline email, we specify the "allowed channels". In this case, we only want to the "smtpServer". 
+In this example, we've restrict our "Welcome" email to use our legacy SMTP server only. We accomplish this by giving the AddSmtpSupport configuration a unique id, "smtpServer". Additionally, in the "Welcome" pipeline email, we specify the "allowed channels". In this case, we only want to the "smtpServer". 
 
 The "OtherPipeline", we are not specifying a list of allowed channel providers. In this case, Transmitly will use the channel providers that support the channel in the order it was registered. In this case, the "smtpServer" will be used. In the event of an error, the communication would then attempt to send out through Infobip.
 
@@ -9,11 +9,11 @@ In the case of specifying the allowed channel providers we would not fallback to
 ```csharp
 builder.Services.AddTransmitly(tly =>
 {
-    tly.AddMailKitSupport(mailkit =>
+    tly.AddSmtpSupport(smtp =>
     {
-        mailkit.Host = "smtp.domain.com";
-        mailkit.UserName = "serverUsername";
-        mailkit.Password = "serverPassword";
+        smtp.Host = "smtp.domain.com";
+        smtp.UserName = "serverUsername";
+        smtp.Password = "serverPassword";
     },"smtpServer")
     .AddInfobipSupport(infobip =>
     {
@@ -51,17 +51,17 @@ Additionally, you may have a need to send certain pipeline communications using 
 ```csharp
 builder.Services.AddTransmitly(tly =>
 {
-    tly.AddMailKitSupport(mailkit =>
+    tly.AddSmtpSupport(smtp =>
     {
-        mailkit.Host = "smtp.domain.com";
-        mailkit.UserName = "serverUsername";
-        mailkit.Password = "serverPassword";
+        smtp.Host = "smtp.domain.com";
+        smtp.UserName = "serverUsername";
+        smtp.Password = "serverPassword";
     }, "generalSMTP") //notice our channel provider can now be referenced by this Id
-    .AddMailKitSupport(mailkit =>
+    .AddSmtpSupport(smtp =>
     {
-        mailkit.Host = "secure.smtp.domain.com";
-        mailkit.UserName = "serverUsername";
-        mailkit.Password = "serverPassword";
+        smtp.Host = "secure.smtp.domain.com";
+        smtp.UserName = "serverUsername";
+        smtp.Password = "serverPassword";
     }, "secureSMTP")
     .AddPipeline("Welcome", pipeline =>
     {
