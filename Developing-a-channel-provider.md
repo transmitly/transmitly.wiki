@@ -83,7 +83,7 @@ public static class DebuggerChannelProviderExtension
 
 ```csharp
 ICommunicationsClient communicationsClient = new CommunicationsClientBuilder()
-.AddDebugger()
+.AddDebuggerSupport()
 .AddPipeline("WelcomeKit", pipeline =>
 {
     pipeline.AddEmail("welcome@my.app".AsIdentityAddress("Welcome Committee"), email =>
