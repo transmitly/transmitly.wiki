@@ -15,11 +15,11 @@ Add the Transmitly package from nuget
 dotnet add package Transmitly
 ```
 
-## Channel provider client
-The channel provider client takes care of dispatching. For this example, we're going to listen to all channels and write to the debugger console. 
+## Channel provider dispatcher
+The channel provider dispatcher takes care of dispatching. For this example, we're going to listen to all channels and write to the debugger console. 
 
 ```csharp
-sealed class DebuggerChannelProviderClient : IChannelProviderClient<object>
+sealed class DebuggerChannelProviderDispatcher : IChannelProviderDispatcher<object>
 {
     public Task<IReadOnlyCollection<IDispatchResult?>> DispatchAsync(object communication, IDispatchCommunicationContext communicationContext, CancellationToken cancellationToken)
     {
@@ -34,10 +34,10 @@ Create your extension. In order to make all channel providers easily discoverabl
 
 The simplest approach is to create two extension methods:
  * `Debugger(this ChannelProviders channelProviders, string? providerId = null)`
-   * Adds an extension to the `ChannelProviders` object. The channel providers object is a allows clients to reference your channel provider id in a strongly typed and discoverable way.
+   * Adds an extension to the `ChannelProviders` object. The channel providers object allows clients to reference your channel provider id in a strongly typed and discoverable way.
  * `AddDebuggerSupport(this CommunicationsClientBuilder builder, Action<DebuggerOptions> options, string? providerId = null)`
-   * Wires up the channel provider client.
-   * In this case, we are wiring a channel provider client that will take in an `object` and will listen to `any` channel. [More advanced channel providers](https://github.com/transmitly/transmitly-channel-provider-twilio/blob/main/src/Transmitly.ChannelProvider.Twilio/TwilioChannelProviderExtensions.cs) may have a channel provider client per channel, delivery results or any number of other features. 
+   * Wires up the channel provider dispatcher.
+   * In this case, we are wiring a channel provider dispatcher that will take in an `object` and will listen to `any` channel. [More advanced channel providers](https://github.com/transmitly/transmitly-channel-provider-twilio/blob/main/src/Transmitly.ChannelProvider.Twilio/TwilioChannelProviderExtensions.cs) may have a channel provider dispatcher per channel, delivery results or any number of other features. 
 
 ```csharp
 namespace Transmitly;
@@ -68,7 +68,7 @@ public static class DebuggerChannelProviderExtension
     {
         builder.ChannelProvider
             .Build(Id.ChannelProvider.Debugger(providerId))
-            .AddClient<DebuggerChannelProviderClient, object>()
+            .AddDispatcher<DebuggerChannelProviderDispatcher, object>()
             .Register();
 
         return builder;
@@ -128,14 +128,14 @@ public static class DebuggerChannelProviderExtension
     {
         builder.ChannelProvider
             .Build(Id.ChannelProvider.Debugger(providerId))
-            .AddClient<DebuggerChannelProviderClient, object>()
+            .AddDispatcher<DebuggerChannelProviderDispatcher, object>()
             .Register();
 
         return builder;
     }  
 }
 
-sealed class DebuggerChannelProviderClient : IChannelProviderClient<object>
+sealed class DebuggerChannelProviderDispatcher : IChannelProviderDispatcher<object>
 {
     public Task<IReadOnlyCollection<IDispatchResult?>> DispatchAsync(object communication, IDispatchCommunicationContext communicationContext, CancellationToken cancellationToken)
     {
