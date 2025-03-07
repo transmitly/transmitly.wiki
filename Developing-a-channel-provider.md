@@ -151,4 +151,4 @@ sealed class DebuggerChannelProviderDispatcher : IChannelProviderDispatcher<obje
 Dispatch communication for Pipeline 'WelcomeKit' for channel 'Email'
 ```
 
-Looking for more? [Check out the other channel providers for advanced examples.](https://github.com/transmitly/transmitly?tab=readme-ov-file#supported-channel-providers)
+[Check out the very similar logging channel provider in samples](https://github.com/transmitly/transmitly/tree/main/samples/Transmitly.ChannelProvider.Logger). Looking for something more advanced? [Check out the other channel providers.](https://github.com/transmitly/transmitly?tab=readme-ov-file#supported-channel-providers)
