@@ -10,4 +10,4 @@ Using the `Add*Template` convention has a few advantages:
 * `AddEmbeddedResourceTemplate` - Provide the assembly resource location to load content from any assembly.
 * `AddTemplateResolver` - We'll call you. Transmitly will evaluate your configured method and use the content you provided. Great for complex loading scenarios.
 
-Need something specific? Head over to the [TemplateConfiguratoinExtension.cs](https://github.com/transmitly/transmitly/blob/9caf03d20cc4a2a59755837aa37fe75b31293740/src/Transmitly/Extensions/TemplateConfigurationExtensions.cs) file to learn how to implement your own content template registration.
+Need something specific? Head over to the [TemplateConfigurationExtension.cs](https://github.com/transmitly/transmitly/blob/9caf03d20cc4a2a59755837aa37fe75b31293740/src/Transmitly/Extensions/TemplateConfigurationExtensions.cs) file to learn how to implement your own content template registration.
