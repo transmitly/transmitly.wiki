@@ -1,5 +1,3 @@
-# Model Resolver
-
 Model resolvers let you inspect the current dispatch context and mutate or replace the content model before a communication is rendered.
 
 This is useful for:
