@@ -7,7 +7,7 @@ Welcome to the Transmitly wiki!
 1. [Template Engines](Template-Engines)
 1. [Content Templates](Content-Templates)
 1. [Delivery Reports](Delivery-Reports)
-1. [Model Resolvers(Model-Resolvers)
+1. [Model Resolvers](Model-Resolvers)
 
 ## Extending functionality
 1. [Developing a Channel Provider](Developing-a-channel-provider)
