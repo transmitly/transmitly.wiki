@@ -37,7 +37,7 @@ var client = new CommunicationsClientBuilder()
     {
         options.Scope = ModelResolverScope.PerChannel; // default
         options.Order = 20;
-        options.Predicate = ctx => ctx.ChannelId == "email";
+        options.Predicate = ctx => ctx.ChannelId == Id.Channel.Email();
     })
     .BuildClient();
 ```
