@@ -1,6 +1,3 @@
-# Transmitly Wiki
-Welcome to the Transmitly wiki.
-
 ## Getting Started
 1. [Basics](Basics) - Learn core terminology and concepts.
 2. [Delivery Strategies](Delivery-Strategies)
