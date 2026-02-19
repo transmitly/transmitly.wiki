@@ -8,9 +8,11 @@ Welcome to the Transmitly wiki!
 1. [Content Templates](Content-Templates)
 1. [Delivery Reports](Delivery-Reports)
 
+
 ## Extending functionality
 1. [Developing a Channel Provider](Developing-a-channel-provider)
 1. [Dispatch Middleware](Dispatch-Middleware)
+1. [Enrichers](Enrichers)
 
 ## Articles
 * [Streamlining Transactional Emails: From SMTP to Transmitly](https://medium.com/@jeremy_64005/streamlining-transactional-emails-from-smtp-to-transmitly-89f98e330acf)
