@@ -1,8 +1,6 @@
-Model enrichers let you inspect the current dispatch context and mutate or replace models before a communication is rendered.
+Model enrichers let you inspect the current dispatch context and mutate or replace the content model before a communication is rendered.
 
-There are two enrichment stages:
-- **Transaction model enrichers** run once per pipeline (after persona filtering) and can enrich shared, pipeline-level data.
-- **Content model enrichers** run per recipient and per channel and can tailor content just before rendering.
+Only **content model enrichers** are supported.
 
 DI integration is supported with `Transmitly.Microsoft.DependencyInjection`.
 
@@ -10,17 +8,11 @@ DI integration is supported with `Transmitly.Microsoft.DependencyInjection`.
 
 ## How it works
 
-### Transaction model enrichers
-- Run once per pipeline after persona filtering and before any per-recipient content model is created.
-- Do **not** use scopes.
-- Provide shared data for all recipients/channels in the pipeline.
+Content model enrichers run in two scopes:
+- **PerRecipient**: Runs once per recipient before channel selection.
+- **PerChannel** (default): Runs for each channel dispatch and can use `ChannelId` and `ChannelProviderId`.
 
-### Content model enrichers
-- Run in two scopes:
-  - **PerRecipient**: Runs once per recipient before channel selection.
-  - **PerChannel** (default): Runs for each channel dispatch and can use `ChannelId` and `ChannelProviderId`.
-
-Both transaction and content enrichers run **in order** by:
+Enrichers run **in order** by:
 1. `Order` ascending (lowest first).
 2. Registration order for enrichers with the same order (or `Order = null`).
 
@@ -33,10 +25,6 @@ If an enricher returns a **model** and `ContinueOnEnrichedModel = false`, the ch
 
 ```csharp
 var client = new CommunicationsClientBuilder()
-    .AddTransactionModelEnricher<TenantConfigEnricher>(options =>
-    {
-        options.Order = 10;
-    })
     .AddContentModelEnricher<PerRecipientEnricher>(options =>
     {
         options.Scope = ContentModelEnricherScope.PerRecipient;
@@ -51,14 +39,6 @@ var client = new CommunicationsClientBuilder()
     .BuildClient();
 ```
 
-### Transaction model registration options
-
-| Option | Default | Notes |
-|---|---|---|
-| `Order` | `null` | Lower executes earlier. `null` runs after ordered items and preserves registration order. |
-| `Predicate` | `null` | If provided and returns false, the enricher is skipped. |
-| `ContinueOnEnrichedModel` | `true` | When false, the chain stops after this enricher returns a model. |
-
 ### Content model registration options
 
 | Option | Default | Notes |
@@ -67,32 +47,6 @@ var client = new CommunicationsClientBuilder()
 | `Order` | `null` | Lower executes earlier. `null` runs after ordered items and preserves registration order. |
 | `Predicate` | `null` | If provided and returns false, the enricher is skipped. |
 | `ContinueOnEnrichedModel` | `true` | When false, the chain stops after this enricher returns a model. |
-
----
-
-## Writing a transaction model enricher
-
-```csharp
-public sealed class AddTenantConfigEnricher : ITransactionModelEnricher
-{
-    public Task<ITransactionModel?> EnrichAsync(
-        IDispatchCommunicationContext context,
-        ITransactionModel currentModel,
-        CancellationToken cancellationToken = default)
-    {
-        if (currentModel.Model is IDictionary<string, object?> bag)
-        {
-            bag["tenant"] = new
-            {
-                id = context.PipelineIntent,
-                plan = "pro"
-            };
-        }
-
-        return Task.FromResult<ITransactionModel?>(currentModel);
-    }
-}
-```
 
 ---
 
@@ -122,7 +76,24 @@ public sealed class AddRecipientBrandingEnricher : IContentModelEnricher
 
 ---
 
+## Reserved keys
+
+The content model reserves these top-level keys:
+- `trx`
+- `pid`
+
+Content model enrichers cannot modify, remove, or replace these keys.
+Nested objects under `trx` and `pid` are read-only as well.
+
+Attempts to mutate protected keys throw `InvalidOperationException`.
+
+Enrichers should add their own keys (for example `branding`, `tenant`, `channelData`) instead.
+
+---
+
 ## Replace the model
+
+You can still return a replacement content model from an enricher. Protected keys (`trx` and `pid`) are preserved from the prior model.
 
 ```csharp
 public sealed class ReplaceContentModelEnricher : IContentModelEnricher
@@ -133,7 +104,7 @@ public sealed class ReplaceContentModelEnricher : IContentModelEnricher
         CancellationToken cancellationToken = default)
     {
         var newModel = new ContentModel(
-            TransactionModel.Create(new { Marker = "replaced" }),
+            TransactionModel.Create(new { Marker = "replaced", extra = "value" }),
             context.PlatformIdentities);
 
         return Task.FromResult<IContentModel?>(newModel);
@@ -141,27 +112,9 @@ public sealed class ReplaceContentModelEnricher : IContentModelEnricher
 }
 ```
 
-```csharp
-public sealed class ReplaceTransactionModelEnricher : ITransactionModelEnricher
-{
-    public Task<ITransactionModel?> EnrichAsync(
-        IDispatchCommunicationContext context,
-        ITransactionModel currentModel,
-        CancellationToken cancellationToken = default)
-    {
-        var newModel = TransactionModel.Create(new { Marker = "replaced" });
-        return Task.FromResult<ITransactionModel?>(newModel);
-    }
-}
-```
-
 ---
 
 ## Scope guidance
-
-**Transaction model** is best for:
-- Tenant-level or pipeline-level enrichment.
-- External data you want reused across recipients/channels.
 
 **PerRecipient content model** is best for:
 - Pulling user profile data.
@@ -181,7 +134,7 @@ Notes:
 
 - Keep enrichers fast and avoid blocking I/O.
 - Use predicates to avoid unnecessary work.
-- Use transaction enrichers for shared data and keep per-channel content enrichers light.
+- Keep per-channel enrichers focused on channel-specific concerns.
 
 ---
 
