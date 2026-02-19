@@ -1,10 +1,10 @@
-## Restricting by Channel
-In this example, we've restrict our "Welcome" email to use our legacy SMTP server only. We accomplish this by giving the AddSmtpSupport configuration a unique id, "smtpServer". Additionally, in the "Welcome" pipeline email, we specify the "allowed channels". In this case, we only want to the "smtpServer". 
+# Multiple Channel Providers
+## Restricting by Channel Provider
 
-The "OtherPipeline", we are not specifying a list of allowed channel providers. In this case, Transmitly will use the channel providers that support the channel in the order it was registered. In this case, the "smtpServer" will be used. In the event of an error, the communication would then attempt to send out through Infobip.
+You can restrict a configured channel to one or more provider ids with `AddChannelProviderFilter(...)`.
 
-In the case of specifying the allowed channel providers we would not fallback to a different provider.
-
+In this example, the `Welcome` pipeline email channel is restricted to `smtpServer` only.
+`OtherPipeline` has no channel-provider restriction, so Transmitly will consider all registered providers for that channel in registration order.
 
 ```csharp
 builder.Services.AddTransmitly(tly =>
@@ -14,77 +14,73 @@ builder.Services.AddTransmitly(tly =>
         smtp.Host = "smtp.domain.com";
         smtp.UserName = "serverUsername";
         smtp.Password = "serverPassword";
-    },"smtpServer")
+    }, "smtpServer")
     .AddInfobipSupport(infobip =>
     {
         infobip.ApiKey = "apiKey";
     }, "defaultInfobip")
     .AddPipeline("Welcome", pipeline =>
     {
-        //We've restricted this communication to the "smtpServer" only.
-        //If it fails, it will not fallback to another channel provider.
-        pipeline.AddEmail(tlyConfig.DefaultEmailFromAddress.AsIdentityAddress("The Transmit.ly group"), email =>
+        pipeline.AddEmail("welcome@my.app".AsIdentityAddress("The Transmitly group"), email =>
         {
-            email.Subject.AddStringTemplate("Hey, Check out Transmit.ly! " + Emoji.Robot);
-            email.HtmlBody.AddStringTemplate("Hey <strong>{{firstName}}</strong>, check out <a href=\"https://transmit.ly\" title=\"Transmit.ly\">this cool new library</a> for managing transactional communications in your app.");
-            email.TextBody.AddStringTemplate("Hey, check out this cool new library. https://transmitly.ly");
-        }, "smtpServer");
+            email.Subject.AddStringTemplate("Welcome");
+            email.TextBody.AddStringTemplate("Thanks for signing up.");
+
+            // Restrict this channel to one provider id.
+            email.AddChannelProviderFilter("smtpServer");
+        });
     })
     .AddPipeline("OtherPipeline", pipeline =>
     {
-        //Without the "allowed channel providers" list, we are allowing any registered channel provider that supports this channel.
-        //In this case, it will attempt SMTP; if it fails; Infobip.
-        pipeline.AddEmail(tlyConfig.DefaultEmailFromAddress.AsIdentityAddress("The Transmit.ly group"), email =>
+        pipeline.AddEmail("welcome@my.app".AsIdentityAddress("The Transmitly group"), email =>
         {
-            email.Subject.AddStringTemplate("Hey Check out secure Transmit.ly " + Emoji.Robot);
-            email.HtmlBody.AddStringTemplate("Hey <strong>{{firstName}}</strong>, check out <a href=\"https://secure.transmit.ly\" title=\"Transmit.ly\">this cool new library</a> for managing transactional communications in your app.");
-            email.TextBody.AddStringTemplate("Hey, check out this cool new library. https://secure.transmitly.ly");
+            email.Subject.AddStringTemplate("General update");
+            email.TextBody.AddStringTemplate("This can use any eligible provider.");
         });
     });
 });
 ```
-## Fallback
 
-One common example is having two SMTP servers. For example, a primary and secondary smtp server.
+## Fallback Example
 
-Additionally, you may have a need to send certain pipeline communications using a general vs secure channel provider. In this example we are specifying a general SMTP server (smtp.domain.com) and a secure SMTP server (secure.smtp.domain.com). We are also restricting our pipelines to only use a specific SMTP server or channel provider.
+A common setup is a primary and secondary SMTP provider.
+With the default `FirstMatch` strategy:
+- If no provider filter is configured, provider selection follows registration order.
+- If the first provider fails, dispatch attempts continue to the next eligible provider.
+
 ```csharp
 builder.Services.AddTransmitly(tly =>
 {
     tly.AddSmtpSupport(smtp =>
     {
-        smtp.Host = "smtp.domain.com";
-        smtp.UserName = "serverUsername";
-        smtp.Password = "serverPassword";
-    }, "generalSMTP") //notice our channel provider can now be referenced by this Id
+        smtp.Host = "smtp.primary.domain.com";
+        smtp.UserName = "primaryUser";
+        smtp.Password = "primaryPassword";
+    }, "primarySmtp")
     .AddSmtpSupport(smtp =>
     {
-        smtp.Host = "secure.smtp.domain.com";
-        smtp.UserName = "serverUsername";
-        smtp.Password = "serverPassword";
-    }, "secureSMTP")
+        smtp.Host = "smtp.secondary.domain.com";
+        smtp.UserName = "secondaryUser";
+        smtp.Password = "secondaryPassword";
+    }, "secondarySmtp")
     .AddPipeline("Welcome", pipeline =>
     {
-        //this communication will only use the "generalSMTP" server
-        pipeline.AddEmail(tlyConfig.DefaultEmailFromAddress.AsIdentityAddress("The Transmit.ly group"), email =>
+        pipeline.AddEmail("welcome@my.app".AsIdentityAddress("The Transmitly group"), email =>
         {
-            email.Subject.AddStringTemplate("Hey, Check out Transmit.ly! " + Emoji.Robot);
-            email.HtmlBody.AddStringTemplate("Hey <strong>{{firstName}}</strong>, check out <a href=\"https://transmit.ly\" title=\"Transmit.ly\">this cool new library</a> for managing transactional communications in your app.");
-            email.TextBody.AddStringTemplate("Hey, check out this cool new library. https://transmitly.ly");
-        }, "generalSMTP");
+            email.Subject.AddStringTemplate("Welcome");
+            email.TextBody.AddStringTemplate("Fallback is enabled because no provider filter is set.");
+        });
     })
-    //this communication will only use the "secureSMTP" server
     .AddPipeline("ClassifiedReport", pipeline =>
     {
-        pipeline.AddEmail(tlyConfig.DefaultEmailFromAddress.AsIdentityAddress("The Transmit.ly group"), email =>
+        pipeline.AddEmail("secure@my.app".AsIdentityAddress("The Transmitly group"), email =>
         {
-            email.Subject.AddStringTemplate("Hey Check out secure Transmit.ly " + Emoji.Robot);
-            email.HtmlBody.AddStringTemplate("Hey <strong>{{firstName}}</strong>, check out <a href=\"https://secure.transmit.ly\" title=\"Transmit.ly\">this cool new library</a> for managing transactional communications in your app.");
-            email.TextBody.AddStringTemplate("Hey, check out this cool new library. https://secure.transmitly.ly");
-        }, "secureSMTP");
+            email.Subject.AddStringTemplate("Classified report");
+            email.TextBody.AddStringTemplate("This must use the secure SMTP provider.");
+            email.AddChannelProviderFilter("secondarySmtp");
+        });
     });
 });
-
 ```
 
-*Note examples are utilizing the [Microsoft DI extensions](https://github.com/dotnet/runtime/tree/main/src/libraries/Microsoft.Extensions.DependencyInjection)
+*Note: examples use the Microsoft DI integration package `Transmitly.Microsoft.Extensions.DependencyInjection`.*

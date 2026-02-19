@@ -1,4 +1,4 @@
-# PlatformIdentityProfile Enrichers
+# Platform Identity Profile Enrichers
 
 `PlatformIdentityProfile` enrichers are a pre-dispatch extension point for mutating recipient identity data before Transmitly creates recipient contexts and dispatches channel messages.
 

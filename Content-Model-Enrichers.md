@@ -1,12 +1,13 @@
+# Content Model Enrichers
 Model enrichers let you inspect the current dispatch context and mutate or replace the content model before a communication is rendered.
 
-Only **content model enrichers** are supported.
+This page covers **content model enrichers**.
 
-DI integration is supported with `Transmitly.Microsoft.DependencyInjection`.
+DI integration is supported with `Transmitly.Microsoft.Extensions.DependencyInjection`.
 
 ---
 
-## How it works
+## How It Works
 
 Content model enrichers run in two scopes:
 - **PerRecipient**: Runs once per recipient before channel selection.
@@ -21,7 +22,7 @@ If an enricher returns a **model** and `ContinueOnEnrichedModel = false`, the ch
 
 ---
 
-## Registering enrichers
+## Registering Enrichers
 
 ```csharp
 var client = new CommunicationsClientBuilder()
@@ -39,7 +40,7 @@ var client = new CommunicationsClientBuilder()
     .BuildClient();
 ```
 
-### Content model registration options
+### Content Model Registration Options
 
 | Option | Default | Notes |
 |---|---|---|
@@ -50,7 +51,7 @@ var client = new CommunicationsClientBuilder()
 
 ---
 
-## Writing a content model enricher
+## Writing a Content Model Enricher
 
 ```csharp
 public sealed class AddRecipientBrandingEnricher : IContentModelEnricher
@@ -76,7 +77,7 @@ public sealed class AddRecipientBrandingEnricher : IContentModelEnricher
 
 ---
 
-## Reserved keys
+## Reserved Keys
 
 The content model reserves these top-level keys:
 - `trx`
@@ -91,7 +92,7 @@ Enrichers should add their own keys (for example `branding`, `tenant`, `channelD
 
 ---
 
-## Replace the model
+## Replacing the Model
 
 You can still return a replacement content model from an enricher. Protected keys (`trx` and `pid`) are preserved from the prior model.
 
@@ -114,11 +115,11 @@ public sealed class ReplaceContentModelEnricher : IContentModelEnricher
 
 ---
 
-## Scope guidance
+## Scope Guidance
 
 **PerRecipient content model** is best for:
-- Pulling user profile data.
-- Shared, recipient-level enrichment.
+- Pulling profile/tenant data that should be shared by all channels for that recipient.
+- Shared recipient-level enrichment.
 
 **PerChannel content model** is best for:
 - Channel-specific data or formatting.
@@ -130,15 +131,15 @@ Notes:
 
 ---
 
-## Performance tips
+## Performance Tips
 
-- Keep enrichers fast and avoid blocking I/O.
+- Keep enrichers fast and avoid blocking calls.
 - Use predicates to avoid unnecessary work.
 - Keep per-channel enrichers focused on channel-specific concerns.
 
 ---
 
-## Behavior summary
+## Behavior Summary
 
 - Enrichers are optional; nothing runs unless registered.
 - Order is deterministic.

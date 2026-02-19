@@ -1,4 +1,5 @@
-## Enrichers Overview
+# Enrichers
+## Overview
 
 Enrichers are pipeline extension points that shape data before message content is rendered and dispatched.
 
@@ -24,5 +25,5 @@ DispatchAsync(...)
 
 ## Enricher Docs
 
-- [PlatformIdentityProfile Enrichers](./PlatformIdentityProfile-Enrichers)
+- [Platform Identity Profile Enrichers](./Platform-Identity-Profile-Enrichers)
 - [ContentModel Enrichers](./Content-Model-Enrichers)

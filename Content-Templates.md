@@ -1,13 +1,14 @@
-Perhaps one of the things you'll notice when getting started with Transimitly is when working with channel configuration you're always using a `Template` of some kind. Going back to the quick start example, take note of the `AddStringTemplate` method that is used for every part of the email parts. 
+# Content Templates
+Perhaps one of the things you will notice when getting started with Transmitly is that channel configuration uses templates for content. Going back to the quick start example, note the `AddStringTemplate` method used for each email part.
 
 Using the `Add*Template` convention has a few advantages:
- * Makes the intent of how you're loading your templates clear and consistent.
- * Enables you to add culture aware templates by providing the optional culture for the template. Default is invariant culture.
- * Extensibility - Add your own extension methods to make it work for your application.
+- Makes template-loading intent clear and consistent.
+- Supports culture-aware templates via the optional culture parameter (default is invariant culture).
+- Extensibility: add your own extension methods for application-specific template loading.
 
 ## Extensions
-* `AddStringTemplate` - The simplistic configuration. You provide the string, Transmitly will use it.
-* `AddEmbeddedResourceTemplate` - Provide the assembly resource location to load content from any assembly.
-* `AddTemplateResolver` - We'll call you. Transmitly will evaluate your configured method and use the content you provided. Great for complex loading scenarios.
+- `AddStringTemplate` - Inline string content.
+- `AddEmbeddedResourceTemplate` - Load content from an embedded assembly resource.
+- `AddTemplateResolver` - Resolve template content dynamically at runtime.
 
-Need something specific? Head over to the [TemplateConfigurationExtension.cs](https://github.com/transmitly/transmitly/blob/9caf03d20cc4a2a59755837aa37fe75b31293740/src/Transmitly/Extensions/TemplateConfigurationExtensions.cs) file to learn how to implement your own content template registration.
+Need something specific? See [TemplateConfigurationExtensions.cs](https://github.com/transmitly/transmitly/blob/main/src/Transmitly/Extensions/TemplateConfigurationExtensions.cs) for extensibility patterns.
