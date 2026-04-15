@@ -5,7 +5,7 @@
 4. [Template Engines](Template-Engines)
 5. [Content Templates](Content-Templates)
 6. [Delivery Reports](Delivery-Reports)
-7. [Logging](Logging) (preview)
+7. [Logging](Logging)
 
 ## Extending Functionality
 1. [Developing a Channel Provider](Developing-a-channel-provider)
