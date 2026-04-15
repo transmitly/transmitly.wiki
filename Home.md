@@ -1,11 +1,11 @@
 ## Getting Started
 1. [Basics](Basics) - Learn core terminology and concepts.
+7. [Logging](Logging)
 2. [Delivery Strategies](Delivery-Strategies)
 3. [Multiple Channel Providers](Multiple-Channel-Providers)
 4. [Template Engines](Template-Engines)
 5. [Content Templates](Content-Templates)
 6. [Delivery Reports](Delivery-Reports)
-7. [Logging](Logging)
 
 ## Extending Functionality
 1. [Developing a Channel Provider](Developing-a-channel-provider)
