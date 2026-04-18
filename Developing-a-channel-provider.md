@@ -97,5 +97,3 @@ ICommunicationsClient communicationsClient = new CommunicationsClientBuilder()
 ```text
 Dispatch communication for Pipeline 'WelcomeKit' on channel 'Email'
 ```
-
-[See a similar sample provider](https://github.com/transmitly/transmitly/tree/main/samples/Transmitly.ChannelProvider.Logger).
