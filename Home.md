@@ -13,6 +13,6 @@
 3. [Enrichers](Enrichers)
 
 ## Articles
-- [Streamlining Transactional Emails: From SMTP to Transmitly](https://medium.com/@jeremy_64005/streamlining-transactional-emails-from-smtp-to-transmitly-89f98e330acf)
-- [Sending Transactional Emails with Transmitly](https://medium.com/@jeremy_64005/sending-transactional-emails-with-transmitly-c-4df8d8c96120)
-- [Sending SMS with Transmitly](https://medium.com/@jeremy_64005/sending-sms-with-transmitly-c-01566d09e074)
+- [Transactional Emails: A long term view](https://dev.to/jeremy_tly/sending-transactional-emails-with-transmitly-c-ede)
+- [Sending SMS with Transmitly (C#)](https://dev.to/jeremy_tly/sending-sms-with-transmitly-c-13m)
+- [Sending Transactional Emails with Transmitly (C#)](https://dev.to/jeremy_tly/sending-transactional-emails-with-transmitly-c-ede)
