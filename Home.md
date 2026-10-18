@@ -19,6 +19,7 @@
   - [Part 3: Composing the Message Where the Data Lives](https://dev.to/jeremy_tly/part-3-composing-the-message-where-the-data-lives-3n0d)
   - [Part 4: One Intent, Many Channels and Providers](https://dev.to/jeremy_tly/part-4-one-intent-many-channels-and-providers-31g6)
   - [Part 5: After the Dispatch - Handling Delivery Events](https://dev.to/jeremy_tly/part-5-after-the-dispatch-handling-delivery-events-2o9a)
-- [Transactional Emails: A long term view](https://dev.to/jeremy_tly/sending-transactional-emails-with-transmitly-c-ede)
-- [Sending SMS with Transmitly (C#)](https://dev.to/jeremy_tly/sending-sms-with-transmitly-c-13m)
-- [Sending Transactional Emails with Transmitly (C#)](https://dev.to/jeremy_tly/sending-transactional-emails-with-transmitly-c-ede)
+- General
+  - [Transactional Emails: A long term view](https://dev.to/jeremy_tly/sending-transactional-emails-with-transmitly-c-ede)
+  - [Sending SMS with Transmitly (C#)](https://dev.to/jeremy_tly/sending-sms-with-transmitly-c-13m)
+  - [Sending Transactional Emails with Transmitly (C#)](https://dev.to/jeremy_tly/sending-transactional-emails-with-transmitly-c-ede)
